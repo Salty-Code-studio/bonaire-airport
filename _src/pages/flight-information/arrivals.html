@@ -1,0 +1,79 @@
+<!--
+title: Arrivals | Flamingo Airport Bonaire
+desc: Every flight landing on Bonaire today, live. Plan your pickup down to the minute.
+group: flights
+crumb: Flight information|flight-information/
+h1: Arrivals
+sub: Every flight landing on Bonaire today. Statuses update on their own.
+scripts: data,app
+-->
+<section class="board-wrap board-wrap--page">
+  <div class="container">
+    <div class="board-head">
+      <p class="board-now">Bonaire time <span class="mono" data-clock>--:--</span></p>
+      <div class="board-tools">
+        <label class="board-filter">
+          <span class="sr-only">Filter arrivals</span>
+          <i class="ph ph-funnel-simple" aria-hidden="true"></i>
+          <input type="search" id="board-filter" placeholder="City, flight or airline">
+        </label>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Arrivals" data-dir="arrivals">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader">From</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <details class="board__earlier" id="board-earlier">
+        <summary><span id="earlier-count">0</span> earlier today</summary>
+        <div id="board-past"></div>
+      </details>
+      <div id="board-rows"></div>
+      <p class="board__empty" id="board-empty" hidden>No arrivals match that. Try a city or a flight number.</p>
+    </div>
+    <p class="board-note">Demo board. Times are BIA's real board for 27 Nov 2026, statuses play out live on Bonaire time. The real build reads the airport's own flight system every minute.</p>
+  </div>
+</section>
+
+<section class="pickup" id="plan-tool">
+  <figure class="pickup__photo">
+    <img src="{{root}}assets/img/welcome-music.webp" alt="Local musicians playing for passengers walking out of the arrivals hall" loading="lazy">
+  </figure>
+  <div class="pickup__panel">
+    <h2 class="h2">Picking someone up?</h2>
+    <p class="lede">Pick their flight. We tell you when to leave the house.</p>
+    <label class="field">
+      <span>Their flight</span>
+      <select id="plan-flight" data-mode="pickup"></select>
+    </label>
+    <div class="plan" aria-live="polite">
+      <p class="plan__big"><span class="plan__label" id="plan-label">Leave Kralendijk at</span><span class="mono" id="plan-big">--:--</span></p>
+      <ol class="plan__steps">
+        <li><span class="mono" id="plan-a">--:--</span><span>Wheels down</span></li>
+        <li><span class="mono" id="plan-b">--:--</span><span id="plan-b-why">Out the doors</span></li>
+        <li><span class="mono">P1</span><span>Park right in front of arrivals, or wait free on the kiss &amp; ride strip</span></li>
+      </ol>
+      <p class="plan__note" id="plan-note">Estimates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="h2">Landed. Here's the way out.</h2>
+    <ol class="path">
+      <li><i class="ph ph-identification-card" aria-hidden="true"></i><h3>Passport check</h3><p>The Royal Netherlands Marechaussee checks every passport. Children need their own.</p></li>
+      <li><i class="ph ph-suitcase-rolling" aria-hidden="true"></i><h3>Bags and customs</h3><p>Grab your bags, walk through customs, and you're out.</p></li>
+      <li><i class="ph ph-taxi" aria-hidden="true"></i><h3>Taxi</h3><p>The taxi stand is on your left as you exit the terminal.</p></li>
+      <li><i class="ph ph-car-simple" aria-hidden="true"></i><h3>Rental car</h3><p>Nine rental desks at the airport. Your car waits on P2.</p></li>
+    </ol>
+    <div class="links">
+      <a href="{{root}}to-and-from-the-airport/car-rental/"><b>Car rental desks</b><span>All nine, with phone numbers.</span></a>
+      <a href="{{root}}to-and-from-the-airport/parking/"><b>Parking</b><span>Where to wait, and what it costs.</span></a>
+      <a href="{{root}}to-and-from-the-airport/"><b>How to find us</b><span>Address, taxis and getting into town.</span></a>
+    </div>
+  </div>
+</section>

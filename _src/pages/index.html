@@ -1,0 +1,106 @@
+<!--
+title: Flamingo Airport Bonaire
+desc: Every flight in and out of Bonaire, live. Check a flight, time your pickup, and know where to go when you land.
+hero: custom
+scripts: data,app
+-->
+<section class="hero">
+  <img class="hero__img" src="{{root}}assets/img/hero-flamingo-sign.webp" alt="A Divi Divi Air plane parked in front of the Flamingo Airport terminal sign" fetchpriority="high">
+  <div class="hero__shade"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <h1>Every flight in and out of Bonaire. Live.</h1>
+      <p class="hero__sub">Check your flight, time your pickup, and know exactly where to go when you land.</p>
+      <form class="lookup" role="search" autocomplete="off" onsubmit="return false">
+        <label for="q" class="lookup__label">Flight number or city</label>
+        <div class="lookup__field">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <input id="q" type="search" placeholder="KL767, Miami, Curaçao">
+        </div>
+        <div class="lookup__results" id="lookup-results" aria-live="polite"></div>
+      </form>
+    </div>
+    <aside class="next" aria-label="Next flights">
+      <div class="next__col">
+        <h2 class="next__h"><i class="ph ph-airplane-landing" aria-hidden="true"></i> Next in</h2>
+        <ol class="next__list" id="next-in"></ol>
+      </div>
+      <div class="next__col">
+        <h2 class="next__h"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i> Next out</h2>
+        <ol class="next__list" id="next-out"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="board-wrap">
+  <div class="container">
+    <div class="board-head">
+      <h2 class="h2">Right now at Flamingo Airport</h2>
+      <div class="board-tools">
+        <div class="seg" role="tablist" aria-label="Arrivals or departures">
+          <button role="tab" aria-selected="true" data-dir="arrivals"><i class="ph ph-airplane-landing" aria-hidden="true"></i> Arrivals</button>
+          <button role="tab" aria-selected="false" data-dir="departures"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i> Departures</button>
+        </div>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Next flights" data-dir="arrivals" data-limit="6" data-reveal>
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader" data-colcity>From</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <div id="board-rows"></div>
+      <p class="board__more"><a id="board-more" href="{{root}}flight-information/arrivals/">All arrivals today</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="h2">Where do you need to be?</h2>
+    <div class="links" data-reveal>
+      <a href="{{root}}flight-information/arrivals/"><b>Arrivals</b><span>Who's landing, and when to leave the house to pick them up.</span></a>
+      <a href="{{root}}flight-information/departures/"><b>Departures</b><span>Your flight, and what time to be at the airport.</span></a>
+      <a href="{{root}}flight-information/information-before-departure/"><b>Before you fly</b><span>Check-in times, passports, travelling with children.</span></a>
+      <a href="{{root}}baggage-rules/"><b>Baggage rules</b><span>What goes in your hand luggage, and what can't.</span></a>
+      <a href="{{root}}to-and-from-the-airport/parking/"><b>Parking</b><span>Free kiss &amp; ride, P1 by the doors, P3 for long stays.</span></a>
+      <a href="{{root}}to-and-from-the-airport/car-rental/"><b>Car rental</b><span>Nine desks at the airport, phone numbers in one list.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="pickup">
+  <figure class="pickup__photo">
+    <img src="{{root}}assets/img/welcome-music.webp" alt="Local musicians playing for passengers walking out of the arrivals hall" loading="lazy">
+  </figure>
+  <div class="pickup__panel">
+    <h2 class="h2">Picking someone up?</h2>
+    <p class="lede">Pick their flight. We tell you when to leave the house, down to the minute.</p>
+    <a class="btn btn--light" href="{{root}}flight-information/arrivals/#plan-tool">Plan the pickup <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--center">
+    <div>
+      <h2 class="h2">Every route, one runway.</h2>
+      <p class="lede">Curaçao in thirty minutes. Amsterdam overnight. See every route, with the planes that are in the air right now.</p>
+      <a class="btn" href="{{root}}destinations/">See all destinations <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <figure class="photo" data-reveal><img src="{{root}}assets/img/apron-divi-delta.webp" alt="A Divi Divi Air plane and a Delta jet on the apron at Flamingo Airport" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split split--center">
+    <figure class="photo" data-reveal><img src="{{root}}assets/img/ninety-years.webp" alt="Airport and KLM staff cutting a cake for 90 years of aviation on Bonaire" loading="lazy"></figure>
+    <div>
+      <h2 class="h2">Flying since 1936.</h2>
+      <p class="lede">It started as a runway and a shed at Tra'i Montaña. Ninety years later, Amsterdam is one flight away.</p>
+      <a class="btn btn--ghost" href="{{root}}history-of-bonaire-flamingo-international-airport/">Read the history <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>

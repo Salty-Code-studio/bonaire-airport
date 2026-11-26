@@ -13,17 +13,19 @@ window.BIA = {
     "DL": { name: "Delta", short: "Delta" },
     "WM": { name: "Winair", short: "Winair" }
   },
-  /* code: [city, lat, lon, approx minutes in the air from/to BON, regional?] */
+  /* code: [city, lat, lon, approx minutes in the air from/to BON, regional?, page slug, not on current schedule?] */
   places: {
-    CUR: ["Curaçao", 12.189, -68.960, 30, true],
-    AUA: ["Aruba", 12.501, -70.015, 50, true],
-    SXM: ["Sint Maarten", 18.041, -63.109, 105, true],
-    SDQ: ["Santo Domingo", 18.430, -69.669, 90, true],
-    MIA: ["Miami", 25.795, -80.290, 175, false],
-    ATL: ["Atlanta", 33.637, -84.428, 255, false],
-    EWR: ["New York Newark", 40.690, -74.174, 290, false],
-    IAH: ["Houston", 29.990, -95.337, 300, false],
-    AMS: ["Amsterdam", 52.310, 4.768, 570, false]
+    CUR: ["Curaçao", 12.189, -68.960, 30, true, "curacao"],
+    AUA: ["Aruba", 12.501, -70.015, 50, true, "aruba"],
+    BAQ: ["Barranquilla", 10.889, -74.781, 80, true, "barranquilla", true],
+    SXM: ["Sint Maarten", 18.041, -63.109, 105, true, "sint-maarten"],
+    SDQ: ["Santo Domingo", 18.430, -69.669, 90, true, "santo-domingo"],
+    MIA: ["Miami", 25.795, -80.290, 175, false, "miami"],
+    ATL: ["Atlanta", 33.637, -84.428, 255, false, "atlanta"],
+    EWR: ["New York Newark", 40.690, -74.174, 290, false, "newark"],
+    IAH: ["Houston", 29.990, -95.337, 300, false, "houston"],
+    YYZ: ["Toronto", 43.677, -79.630, 315, false, "toronto", true],
+    AMS: ["Amsterdam", 52.310, 4.768, 570, false, "amsterdam"]
   },
   home: { code: "BON", lat: 12.131, lon: -68.268 },
   arrivals: [

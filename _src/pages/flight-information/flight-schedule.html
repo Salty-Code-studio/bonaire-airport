@@ -1,0 +1,35 @@
+<!--
+title: Weekly flight schedule | Flamingo Airport Bonaire
+desc: Which airline flies from Bonaire to where, on which days. Miami, Atlanta, Newark, Houston, Amsterdam, Santo Domingo, Curaçao, Aruba, Sint Maarten.
+group: flights
+crumb: Flight information|flight-information/
+h1: Weekly schedule
+sub: Who flies here, which days. Readable on a phone, no image to squint at.
+scripts: data,app
+-->
+<section class="section week-wrap">
+  <div class="container">
+    <div class="week-tools">
+      <label class="toggle"><input type="checkbox" id="week-today"> Only routes flying today</label>
+    </div>
+    <div class="week" role="table" aria-label="Weekly schedule">
+      <div class="week__row week__row--head" role="row">
+        <span role="columnheader">Destination</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader" class="week__days"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b></span>
+      </div>
+      <div id="week-rows"></div>
+    </div>
+    <p class="board-note">Summer 2026 schedule as published by BIA. Subject to change without notice. Check your airline before you travel.</p>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container split split--center">
+    <div>
+      <h2 class="h2">Want today's times?</h2>
+      <p class="lede">The live boards show every flight with its status.</p>
+      <p><a class="btn" href="{{root}}flight-information/arrivals/">Arrivals</a> <a class="btn btn--ghost" href="{{root}}flight-information/departures/">Departures</a></p>
+    </div>
+    <figure class="photo"><img src="{{root}}assets/img/winair-terminal.webp" alt="A Winair plane taxiing past the Flamingo Airport terminal" loading="lazy"></figure>
+  </div>
+</section>

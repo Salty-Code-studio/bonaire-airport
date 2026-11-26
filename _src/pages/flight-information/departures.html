@@ -1,0 +1,79 @@
+<!--
+title: Departures | Flamingo Airport Bonaire
+desc: Every flight leaving Bonaire today, live. Find out what time to be at the airport.
+group: flights
+crumb: Flight information|flight-information/
+h1: Departures
+sub: Every flight leaving Bonaire today, and what time you should be here.
+scripts: data,app
+-->
+<section class="board-wrap board-wrap--page">
+  <div class="container">
+    <div class="board-head">
+      <p class="board-now">Bonaire time <span class="mono" data-clock>--:--</span></p>
+      <div class="board-tools">
+        <label class="board-filter">
+          <span class="sr-only">Filter departures</span>
+          <i class="ph ph-funnel-simple" aria-hidden="true"></i>
+          <input type="search" id="board-filter" placeholder="City, flight or airline">
+        </label>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Departures" data-dir="departures">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader">To</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <details class="board__earlier" id="board-earlier">
+        <summary><span id="earlier-count">0</span> earlier today</summary>
+        <div id="board-past"></div>
+      </details>
+      <div id="board-rows"></div>
+      <p class="board__empty" id="board-empty" hidden>No departures match that. Try a city or a flight number.</p>
+    </div>
+    <p class="board-note">Demo board. Times are BIA's real board for 27 Nov 2026, statuses play out live on Bonaire time. The real build reads the airport's own flight system every minute.</p>
+  </div>
+</section>
+
+<section class="pickup pickup--flip" id="plan-tool">
+  <figure class="pickup__photo">
+    <img src="{{root}}assets/img/terrace-night.webp" alt="The covered departure terrace at night with blue seats and palm planters" loading="lazy">
+  </figure>
+  <div class="pickup__panel">
+    <h2 class="h2">When should you get here?</h2>
+    <p class="lede">Pick your flight. We work it back for you.</p>
+    <label class="field">
+      <span>Your flight</span>
+      <select id="plan-flight" data-mode="depart"></select>
+    </label>
+    <div class="plan" aria-live="polite">
+      <p class="plan__big"><span class="plan__label" id="plan-label">Be at the airport by</span><span class="mono" id="plan-big">--:--</span></p>
+      <ol class="plan__steps">
+        <li><span class="mono" id="plan-a">--:--</span><span>Check-in desk opens</span></li>
+        <li><span class="mono" id="plan-b">--:--</span><span id="plan-b-why">Departure</span></li>
+        <li><span class="mono">Free</span><span>Being dropped off? Use the kiss &amp; ride strip, right as you enter.</span></li>
+      </ol>
+      <p class="plan__note" id="plan-note">Estimates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2 class="h2">Check-in, in two numbers.</h2>
+      <dl class="facts">
+        <div><dt>2h</dt><dd>Desks open for Curaçao, Aruba and other regional flights.</dd></div>
+        <div><dt>3h</dt><dd>Desks open for international flights. Closing time depends on your airline.</dd></div>
+      </dl>
+    </div>
+    <div class="links links--stack">
+      <a href="{{root}}flight-information/information-before-departure/"><b>Before you fly</b><span>Passports, visas, travelling with children.</span></a>
+      <a href="{{root}}baggage-rules/"><b>Baggage rules</b><span>Liquids, batteries, and what stays home.</span></a>
+      <a href="{{root}}to-and-from-the-airport/parking/"><b>Parking</b><span>P3 for anything longer than 8 hours.</span></a>
+    </div>
+  </div>
+</section>

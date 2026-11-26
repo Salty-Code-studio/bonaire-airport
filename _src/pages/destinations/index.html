@@ -1,0 +1,42 @@
+<!--
+title: Destinations | Flamingo Airport Bonaire
+desc: Every route from Bonaire: Curaçao, Aruba, Sint Maarten, Santo Domingo, Miami, Atlanta, Newark, Houston and Amsterdam.
+group: flights
+crumb: Flight information|flight-information/
+h1: Destinations
+sub: Every route from Bonaire, drawn by direction and flight time.
+scripts: data,app
+-->
+<section class="radar-wrap radar-wrap--page">
+  <div class="container radar-grid">
+    <div class="radar-copy">
+      <h2 class="h2">Bonaire sits at the center.</h2>
+      <p class="lede">Planes move when they're actually in the air. Dashed routes aren't flying this season.</p>
+      <ul class="radar-legend" id="radar-legend"></ul>
+    </div>
+    <div class="radar" aria-label="Map of routes from Bonaire by direction and flight time">
+      <svg id="radar-svg" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="radar-title">
+        <title id="radar-title">Routes from Bonaire. Rings mark 1, 3, 6 and 10 hours of flying.</title>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="h2">Pick a city.</h2>
+    <div class="citylist">
+      <a class="citycard" href="{{root}}destinations/curacao/"><b>Curaçao</b><span class="mono">CUR · 30 min</span><span>Divi Divi Air, Z Air, Winair. Many flights a day.</span></a>
+      <a class="citycard" href="{{root}}destinations/aruba/"><b>Aruba</b><span class="mono">AUA · 50 min</span><span>Divi Divi Air, Z Air. Every day.</span></a>
+      <a class="citycard" href="{{root}}destinations/barranquilla/"><b>Barranquilla</b><span class="mono">BAQ · 1 h 20</span><span>Not on the current schedule.</span></a>
+      <a class="citycard" href="{{root}}destinations/santo-domingo/"><b>Santo Domingo</b><span class="mono">SDQ · 1 h 30</span><span>SKYhigh on Thursdays.</span></a>
+      <a class="citycard" href="{{root}}destinations/sint-maarten/"><b>Sint Maarten</b><span class="mono">SXM · 1 h 45</span><span>Winair via Curaçao, three times a week.</span></a>
+      <a class="citycard" href="{{root}}destinations/miami/"><b>Miami</b><span class="mono">MIA · 2 h 55</span><span>American Airlines, four days a week.</span></a>
+      <a class="citycard" href="{{root}}destinations/atlanta/"><b>Atlanta</b><span class="mono">ATL · 4 h 15</span><span>Delta on Wednesdays and Saturdays.</span></a>
+      <a class="citycard" href="{{root}}destinations/newark/"><b>New York Newark</b><span class="mono">EWR · 4 h 50</span><span>United on Saturdays.</span></a>
+      <a class="citycard" href="{{root}}destinations/houston/"><b>Houston</b><span class="mono">IAH · 5 hours</span><span>United on Sundays.</span></a>
+      <a class="citycard" href="{{root}}destinations/toronto/"><b>Toronto</b><span class="mono">YYZ · 5 h 15</span><span>Not on the current schedule.</span></a>
+      <a class="citycard" href="{{root}}destinations/amsterdam/"><b>Amsterdam</b><span class="mono">AMS · 9 h 30</span><span>KLM every day, plus TUI and Corendon.</span></a>
+    </div>
+    <p class="board-note">Flight times are approximate.</p>
+  </div>
+</section>

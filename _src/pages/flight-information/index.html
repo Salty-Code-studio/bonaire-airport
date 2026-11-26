@@ -1,0 +1,41 @@
+<!--
+title: Flight information | Flamingo Airport Bonaire
+desc: Arrivals, departures, check-in times, baggage rules, the weekly schedule and every destination from Bonaire.
+group: flights
+h1: Flight information
+sub: Everything about your flight, from the live board to what fits in your hand luggage.
+photo: united-ezair.webp
+scripts: data,app
+-->
+<section class="section">
+  <div class="container">
+    <div class="links">
+      <a href="{{root}}flight-information/arrivals/"><b>Arrivals</b><span>Live board, plus a pickup planner.</span></a>
+      <a href="{{root}}flight-information/departures/"><b>Departures</b><span>Live board, plus when to be here.</span></a>
+      <a href="{{root}}flight-information/information-before-departure/"><b>Before you fly</b><span>Check-in, passports, children travelling.</span></a>
+      <a href="{{root}}baggage-rules/"><b>Baggage rules</b><span>Hand luggage, liquids, what stays home.</span></a>
+      <a href="{{root}}flight-information/flight-schedule/"><b>Weekly schedule</b><span>Which airline flies where, on which day.</span></a>
+      <a href="{{root}}destinations/"><b>Destinations</b><span>Every route from Bonaire, live.</span></a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="board-head">
+      <h2 class="h2">Next up</h2>
+      <div class="board-tools">
+        <div class="seg" role="tablist" aria-label="Arrivals or departures">
+          <button role="tab" aria-selected="true" data-dir="arrivals"><i class="ph ph-airplane-landing" aria-hidden="true"></i> Arrivals</button>
+          <button role="tab" aria-selected="false" data-dir="departures"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i> Departures</button>
+        </div>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Next flights" data-dir="arrivals" data-limit="5">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span><span role="columnheader" data-colcity>From</span><span role="columnheader">Flight</span><span role="columnheader" class="hide-sm">Airline</span><span role="columnheader">Status</span>
+      </div>
+      <div id="board-rows"></div>
+      <p class="board__more"><a id="board-more" href="{{root}}flight-information/arrivals/">All arrivals today</a></p>
+    </div>
+  </div>
+</section>

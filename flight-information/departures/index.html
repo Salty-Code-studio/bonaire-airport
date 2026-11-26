@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Departures | Flamingo Airport Bonaire</title>
+<meta name="description" content="Every flight leaving Bonaire today, live. Find out what time to be at the airport.">
+<meta name="theme-color" content="#084B95">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/pages-travel.css">
+<link rel="stylesheet" href="../../assets/pages-about.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__brand" href="../../" aria-label="Bonaire International Airport home">
+    <img src="../../assets/img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48">
+  </a>
+  <nav class="nav__links" aria-label="Main"><div class="nav__group is-active"><button class="nav__btn" aria-expanded="false">Flights<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../../flight-information/arrivals/">Arrivals</a><a href="../../flight-information/departures/" aria-current="page">Departures</a><a href="../../flight-information/information-before-departure/">Before you fly</a><a href="../../baggage-rules/">Baggage rules</a><a href="../../flight-information/flight-schedule/">Weekly schedule</a><a href="../../destinations/">Destinations</a></div></div><div class="nav__group"><button class="nav__btn" aria-expanded="false">Getting here<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../../to-and-from-the-airport/">How to find us</a><a href="../../to-and-from-the-airport/parking/">Parking</a><a href="../../to-and-from-the-airport/car-rental/">Car rental</a></div></div><div class="nav__group"><button class="nav__btn" aria-expanded="false">About<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../../about/">About BIA</a><a href="../../about/about-bonaire/">About Bonaire</a><a href="../../about/airport-information/">Airport and history</a><a href="../../about/airport-information/organization/">Organization</a><a href="../../about/safety-and-security/">Safety and security</a><a href="../../news/">News</a><a href="../../about/contact-information/">Contact</a></div></div></nav>
+  <a class="nav__clock" href="../../flight-information/arrivals/" aria-label="Bonaire time, see arrivals">
+    <span class="mono" data-clock>--:--</span><span class="nav__clock-label">Bonaire</span>
+  </a>
+  <details class="mnav">
+    <summary aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></summary>
+    <div class="mnav__panel"><div class="mnav__group"><p class="mnav__h">Flights</p><a href="../../flight-information/arrivals/">Arrivals</a><a href="../../flight-information/departures/">Departures</a><a href="../../flight-information/information-before-departure/">Before you fly</a><a href="../../baggage-rules/">Baggage rules</a><a href="../../flight-information/flight-schedule/">Weekly schedule</a><a href="../../destinations/">Destinations</a></div><div class="mnav__group"><p class="mnav__h">Getting here</p><a href="../../to-and-from-the-airport/">How to find us</a><a href="../../to-and-from-the-airport/parking/">Parking</a><a href="../../to-and-from-the-airport/car-rental/">Car rental</a></div><div class="mnav__group"><p class="mnav__h">About</p><a href="../../about/">About BIA</a><a href="../../about/about-bonaire/">About Bonaire</a><a href="../../about/airport-information/">Airport and history</a><a href="../../about/airport-information/organization/">Organization</a><a href="../../about/safety-and-security/">Safety and security</a><a href="../../news/">News</a><a href="../../about/contact-information/">Contact</a></div></div>
+  </details>
+</header>
+<main id="main">
+<header class="phero"><div class="container phero__inner"><div class="phero__copy"><p class="crumb"><a href="../../">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><a href="../../flight-information/">Flight information</a></p><h1>Departures</h1><p class="phero__sub">Every flight leaving Bonaire today, and what time you should be here.</p></div></div></header>
+<nav class="tabs" aria-label="Flights"><div class="container tabs__inner"><a href="../../flight-information/arrivals/">Arrivals</a><a href="../../flight-information/departures/" aria-current="page">Departures</a><a href="../../flight-information/information-before-departure/">Before you fly</a><a href="../../baggage-rules/">Baggage rules</a><a href="../../flight-information/flight-schedule/">Weekly schedule</a><a href="../../destinations/">Destinations</a></div></nav>
+<section class="board-wrap board-wrap--page">
+  <div class="container">
+    <div class="board-head">
+      <p class="board-now">Bonaire time <span class="mono" data-clock>--:--</span></p>
+      <div class="board-tools">
+        <label class="board-filter">
+          <span class="sr-only">Filter departures</span>
+          <i class="ph ph-funnel-simple" aria-hidden="true"></i>
+          <input type="search" id="board-filter" placeholder="City, flight or airline">
+        </label>
+      </div>
+    </div>
+    <div class="board" role="table" aria-label="Departures" data-dir="departures">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader">To</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <details class="board__earlier" id="board-earlier">
+        <summary><span id="earlier-count">0</span> earlier today</summary>
+        <div id="board-past"></div>
+      </details>
+      <div id="board-rows"></div>
+      <p class="board__empty" id="board-empty" hidden>No departures match that. Try a city or a flight number.</p>
+    </div>
+    <p class="board-note">Demo board. Times are BIA's real board for 27 Nov 2026, statuses play out live on Bonaire time. The real build reads the airport's own flight system every minute.</p>
+  </div>
+</section>
+
+<section class="pickup pickup--flip" id="plan-tool">
+  <figure class="pickup__photo">
+    <img src="../../assets/img/terrace-night.webp" alt="The covered departure terrace at night with blue seats and palm planters" loading="lazy">
+  </figure>
+  <div class="pickup__panel">
+    <h2 class="h2">When should you get here?</h2>
+    <p class="lede">Pick your flight. We work it back for you.</p>
+    <label class="field">
+      <span>Your flight</span>
+      <select id="plan-flight" data-mode="depart"></select>
+    </label>
+    <div class="plan" aria-live="polite">
+      <p class="plan__big"><span class="plan__label" id="plan-label">Be at the airport by</span><span class="mono" id="plan-big">--:--</span></p>
+      <ol class="plan__steps">
+        <li><span class="mono" id="plan-a">--:--</span><span>Check-in desk opens</span></li>
+        <li><span class="mono" id="plan-b">--:--</span><span id="plan-b-why">Departure</span></li>
+        <li><span class="mono">Free</span><span>Being dropped off? Use the kiss &amp; ride strip, right as you enter.</span></li>
+      </ol>
+      <p class="plan__note" id="plan-note">Estimates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2 class="h2">Check-in, in two numbers.</h2>
+      <dl class="facts">
+        <div><dt>2h</dt><dd>Desks open for Curaçao, Aruba and other regional flights.</dd></div>
+        <div><dt>3h</dt><dd>Desks open for international flights. Closing time depends on your airline.</dd></div>
+      </dl>
+    </div>
+    <div class="links links--stack">
+      <a href="../../flight-information/information-before-departure/"><b>Before you fly</b><span>Passports, visas, travelling with children.</span></a>
+      <a href="../../baggage-rules/"><b>Baggage rules</b><span>Liquids, batteries, and what stays home.</span></a>
+      <a href="../../to-and-from-the-airport/parking/"><b>Parking</b><span>P3 for anything longer than 8 hours.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="container foot-top">
+    <div class="foot__id">
+      <img src="../../assets/img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48" class="foot__logo">
+      <p>Plasa Medardo SV Thielman 1<br>Kralendijk, Bonaire</p>
+      <a href="tel:+5997175600" class="mono">+599 717 5600</a>
+      <a href="mailto:info@bonaire-airport.com">info@bonaire-airport.com</a>
+    </div>
+    <div><h3>Flights</h3><a href="../../flight-information/arrivals/">Arrivals</a><a href="../../flight-information/departures/">Departures</a><a href="../../flight-information/information-before-departure/">Before you fly</a><a href="../../baggage-rules/">Baggage rules</a><a href="../../flight-information/flight-schedule/">Weekly schedule</a><a href="../../destinations/">Destinations</a></div><div><h3>Getting here</h3><a href="../../to-and-from-the-airport/">How to find us</a><a href="../../to-and-from-the-airport/parking/">Parking</a><a href="../../to-and-from-the-airport/car-rental/">Car rental</a></div><div><h3>About</h3><a href="../../about/">About BIA</a><a href="../../about/about-bonaire/">About Bonaire</a><a href="../../about/airport-information/">Airport and history</a><a href="../../about/airport-information/organization/">Organization</a><a href="../../about/safety-and-security/">Safety and security</a><a href="../../news/">News</a><a href="../../about/contact-information/">Contact</a></div>
+  </div>
+  <div class="container foot-legal"><a href="../../documents-tariffs/">Documents and tariffs</a><a href="../../about/procurement-policy/">Procurement policy</a><a href="../../application-bia-badge/">BIA badge application</a><a href="../../hazard-reporting-form/">Report a hazard</a><a href="../../disclaimer/">Disclaimer</a><a href="../../cookie-information/">Cookies</a></div>
+  <p class="foot__mock container">Concept by Salty Code Studio for Bonaire International Airport N.V. Not the official site.</p>
+</footer>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/data.js"></script><script src="../../assets/app.js"></script>
+</body>
+</html>
