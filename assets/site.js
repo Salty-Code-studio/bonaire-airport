@@ -44,7 +44,7 @@
 
   /* keep the active tab in view on phones */
   const cur = document.querySelector('.tabs [aria-current="page"]');
-  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  if (cur) { const bar = cur.parentElement; const left = cur.offsetLeft - 16; if (left + cur.offsetWidth > bar.clientWidth) bar.scrollLeft = left; }
 
   /* reveal */
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {

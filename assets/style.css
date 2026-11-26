@@ -125,7 +125,7 @@ a { color: inherit; }
 /* SHARED CONTENT PIECES (use these on every page) */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
 .section--tint { background: var(--surface-2); }
-.section + .section:not(.section--tint) { padding-top: 0; }
+.section:not(.section--tint) + .section:not(.section--tint) { padding-top: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .split--center { align-items: center; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
@@ -139,7 +139,7 @@ a { color: inherit; }
 .prose a { color: var(--brand); text-underline-offset: 3px; }
 .prose strong { color: var(--ink); }
 .photo { margin: 0; }
-.photo img { width: 100%; border-radius: var(--r); object-fit: cover; aspect-ratio: 4 / 3; }
+.photo img { width: 100%; height: auto; border-radius: var(--r); object-fit: cover; aspect-ratio: 4 / 3; }
 .photo--tall img { aspect-ratio: 4 / 5; }
 .photo--wide img { aspect-ratio: 21 / 9; }
 .photo figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }

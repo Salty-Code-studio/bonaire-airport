@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hazard reporting form | Flamingo Airport Bonaire</title>
+<meta name="description" content="Report an unsafe situation or incident at Bonaire International Airport.">
+<meta name="theme-color" content="#084B95">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pages-travel.css">
+<link rel="stylesheet" href="../assets/pages-about.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="nav__brand" href="../" aria-label="Bonaire International Airport home">
+    <img src="../assets/img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48">
+  </a>
+  <nav class="nav__links" aria-label="Main"><div class="nav__group"><button class="nav__btn" aria-expanded="false">Flights<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../flight-information/arrivals/">Arrivals</a><a href="../flight-information/departures/">Departures</a><a href="../flight-information/information-before-departure/">Before you fly</a><a href="../baggage-rules/">Baggage rules</a><a href="../flight-information/flight-schedule/">Weekly schedule</a><a href="../destinations/">Destinations</a></div></div><div class="nav__group"><button class="nav__btn" aria-expanded="false">Getting here<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../to-and-from-the-airport/">How to find us</a><a href="../to-and-from-the-airport/parking/">Parking</a><a href="../to-and-from-the-airport/car-rental/">Car rental</a></div></div><div class="nav__group"><button class="nav__btn" aria-expanded="false">About<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="nav__menu"><a href="../about/">About BIA</a><a href="../about/about-bonaire/">About Bonaire</a><a href="../about/airport-information/">Airport and history</a><a href="../about/airport-information/organization/">Organization</a><a href="../about/safety-and-security/">Safety and security</a><a href="../news/">News</a><a href="../about/contact-information/">Contact</a></div></div></nav>
+  <a class="nav__clock" href="../flight-information/arrivals/" aria-label="Bonaire time, see arrivals">
+    <span class="mono" data-clock>--:--</span><span class="nav__clock-label">Bonaire</span>
+  </a>
+  <details class="mnav">
+    <summary aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></summary>
+    <div class="mnav__panel"><div class="mnav__group"><p class="mnav__h">Flights</p><a href="../flight-information/arrivals/">Arrivals</a><a href="../flight-information/departures/">Departures</a><a href="../flight-information/information-before-departure/">Before you fly</a><a href="../baggage-rules/">Baggage rules</a><a href="../flight-information/flight-schedule/">Weekly schedule</a><a href="../destinations/">Destinations</a></div><div class="mnav__group"><p class="mnav__h">Getting here</p><a href="../to-and-from-the-airport/">How to find us</a><a href="../to-and-from-the-airport/parking/">Parking</a><a href="../to-and-from-the-airport/car-rental/">Car rental</a></div><div class="mnav__group"><p class="mnav__h">About</p><a href="../about/">About BIA</a><a href="../about/about-bonaire/">About Bonaire</a><a href="../about/airport-information/">Airport and history</a><a href="../about/airport-information/organization/">Organization</a><a href="../about/safety-and-security/">Safety and security</a><a href="../news/">News</a><a href="../about/contact-information/">Contact</a></div></div>
+  </details>
+</header>
+<main id="main">
+<header class="phero"><div class="container phero__inner"><div class="phero__copy"><p class="crumb"><a href="../">Home</a><i class="ph ph-caret-right" aria-hidden="true"></i><a href="../about/">About</a></p><h1>Hazard reporting form</h1><p class="phero__sub">Report unsafe situations or incidents you have experienced.</p></div></div></header>
+
+<section class="section">
+  <div class="container ab-formwrap">
+    <aside class="ab-formside">
+      <div class="ab-panel ab-panel--alert">
+        <i class="ph ph-warning ab-panel__icon" aria-hidden="true"></i>
+        <h2 class="h3">Urgent?</h2>
+        <p class="ab-urgent">Call <a class="mono" href="tel:7850477">785-0477</a></p>
+        <p>Do not wait for a form when a situation is urgent.</p>
+      </div>
+      <p class="small">BIA encourages employees to report. It takes no disciplinary action against anyone who discloses an occurrence in good faith after unintentional conduct, unless the disclosure indicates an illegal act, gross negligence, or deliberate or willful disregard of regulations or procedures.</p>
+      <p class="small">You can fill out this form in Dutch, English or Papiamentu.</p>
+    </aside>
+
+    <form class="ab-form" action="mailto:info@bonaire-airport.com?subject=Hazard%20report" method="post" enctype="text/plain">
+      <p class="ab-form__note"><i class="ph ph-info" aria-hidden="true"></i> Concept build. This form does not send anything to BIA. The button opens your email app with the report in a draft. In the live build, the form connects to BIA's safety inbox.</p>
+
+      <div class="ab-field">
+        <label for="hz-when">Date and time of occurrence <em>required</em></label>
+        <input id="hz-when" name="Date and time of occurrence" type="text" required autocomplete="off">
+      </div>
+      <div class="ab-field">
+        <label for="hz-cond">Existing condition of hazard or threat identified <em>required</em></label>
+        <textarea id="hz-cond" name="Existing condition of hazard/threat identified" rows="5" required></textarea>
+      </div>
+
+      <fieldset class="ab-field ab-choice">
+        <legend>FOD presence identified? <em>required</em></legend>
+        <label><input type="radio" name="FOD presence identified" value="Yes" required> Yes</label>
+        <label><input type="radio" name="FOD presence identified" value="No"> No</label>
+      </fieldset>
+      <div class="ab-field">
+        <label for="hz-fod">FOD description</label>
+        <input id="hz-fod" name="FOD description" type="text">
+      </div>
+      <fieldset class="ab-field ab-choice">
+        <legend>FOD presence removed?</legend>
+        <label><input type="radio" name="FOD presence removed" value="Yes"> Yes</label>
+        <label><input type="radio" name="FOD presence removed" value="No"> No</label>
+      </fieldset>
+      <div class="ab-field">
+        <label for="hz-why">If FOD presence was not removed, please explain</label>
+        <input id="hz-why" name="If FOD not removed, explanation" type="text">
+      </div>
+      <div class="ab-field">
+        <label for="hz-fix">Recommended corrective action for preventing a similar hazard or threat</label>
+        <textarea id="hz-fix" name="Recommended corrective action" rows="4"></textarea>
+      </div>
+
+      <div class="ab-form__split">
+        <h2 class="h3">Want a follow up?</h2>
+        <p>If you would like a follow up on any action, please provide your name, phone number and email address.</p>
+      </div>
+      <div class="ab-field">
+        <label for="hz-name">Name <em>optional</em></label>
+        <input id="hz-name" name="Name" type="text" autocomplete="name">
+      </div>
+      <div class="ab-field">
+        <label for="hz-id">ID# / Department <em>optional</em></label>
+        <input id="hz-id" name="ID / Department" type="text">
+      </div>
+      <div class="ab-field">
+        <label for="hz-mail">Email <em>optional</em></label>
+        <input id="hz-mail" name="Email" type="email" autocomplete="email">
+      </div>
+      <fieldset class="ab-field ab-choice">
+        <legend>Follow-up requested <em>required</em></legend>
+        <label><input type="radio" name="Follow-up requested" value="Yes" required> Yes</label>
+        <label><input type="radio" name="Follow-up requested" value="No"> No</label>
+      </fieldset>
+
+      <p class="ab-form__thanks">Thank you for your interest in our Safety Management System program.</p>
+      <button class="btn" type="submit">Draft email to BIA <i class="ph ph-envelope-simple" aria-hidden="true"></i></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="container foot-top">
+    <div class="foot__id">
+      <img src="../assets/img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48" class="foot__logo">
+      <p>Plasa Medardo SV Thielman 1<br>Kralendijk, Bonaire</p>
+      <a href="tel:+5997175600" class="mono">+599 717 5600</a>
+      <a href="mailto:info@bonaire-airport.com">info@bonaire-airport.com</a>
+    </div>
+    <div><h3>Flights</h3><a href="../flight-information/arrivals/">Arrivals</a><a href="../flight-information/departures/">Departures</a><a href="../flight-information/information-before-departure/">Before you fly</a><a href="../baggage-rules/">Baggage rules</a><a href="../flight-information/flight-schedule/">Weekly schedule</a><a href="../destinations/">Destinations</a></div><div><h3>Getting here</h3><a href="../to-and-from-the-airport/">How to find us</a><a href="../to-and-from-the-airport/parking/">Parking</a><a href="../to-and-from-the-airport/car-rental/">Car rental</a></div><div><h3>About</h3><a href="../about/">About BIA</a><a href="../about/about-bonaire/">About Bonaire</a><a href="../about/airport-information/">Airport and history</a><a href="../about/airport-information/organization/">Organization</a><a href="../about/safety-and-security/">Safety and security</a><a href="../news/">News</a><a href="../about/contact-information/">Contact</a></div>
+  </div>
+  <div class="container foot-legal"><a href="../documents-tariffs/">Documents and tariffs</a><a href="../about/procurement-policy/">Procurement policy</a><a href="../application-bia-badge/">BIA badge application</a><a href="../hazard-reporting-form/">Report a hazard</a><a href="../disclaimer/">Disclaimer</a><a href="../cookie-information/">Cookies</a></div>
+  <p class="foot__mock container">Concept by Salty Code Studio for Bonaire International Airport N.V. Not the official site.</p>
+</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>
