@@ -1,0 +1,87 @@
+/* Travel-info pages: before you fly, baggage rules, how to find us, parking, car rental */
+
+/* contact lines with icons */
+.contacts--solo .contact h3 { font-size: 22px; letter-spacing: -.01em; line-height: 1.2; margin-bottom: 14px; }
+.contact a i { margin-right: 8px; color: var(--ink-2); vertical-align: -2px; }
+.contact a + a { margin-top: 6px; }
+.contacts--solo { padding: 28px; background: var(--surface); border-radius: var(--r); border-left: 3px solid var(--brand); }
+
+/* checklist (documents for minors) */
+.checklist { list-style: none; padding: 0; margin: 32px 0 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 5vw, 72px); border-top: 1px solid var(--line); }
+.checklist li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.checklist i { font-size: 30px; color: var(--brand); line-height: 1; padding-top: 2px; }
+.checklist b { display: block; font-size: 18px; letter-spacing: -.01em; margin-bottom: 2px; }
+.checklist span { color: var(--ink-2); }
+.checklist li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 760px) { .checklist { grid-template-columns: 1fr; } }
+
+/* baggage: 3-1-1 strip */
+.rules { display: grid; grid-template-columns: 1fr 1.3fr 1fr; margin: 8px 0 20px; border-top: 2px solid var(--ink); }
+.rules > div { padding: 24px 24px 28px 0; border-bottom: 1px solid var(--line); }
+.rules > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.rules dt { font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 600; color: var(--brand); margin-bottom: 12px; }
+.rules dd { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 30ch; }
+@media (max-width: 760px) {
+  .rules { grid-template-columns: 1fr; }
+  .rules > div, .rules > div + div { padding: 20px 0; border-left: 0; display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; }
+  .rules dt { font-size: 38px; margin: 0; }
+}
+.bag__photo { margin-top: 28px; }
+.bag__photo img { aspect-ratio: 16 / 9; }
+
+/* baggage: banned item groups */
+.banned { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); margin-top: 36px; }
+.banned__box { background: var(--bg); padding: 28px 28px 32px; }
+.banned__box--wide { grid-column: 1 / -1; }
+.banned__box h3 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.banned__box h3 i { color: var(--pink); font-size: 28px; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: 15px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink-2); line-height: 1.35; }
+@media (max-width: 860px) { .banned { grid-template-columns: 1fr; } .banned__box { padding: 24px 18px 28px; } }
+.num-h { text-align: right; }
+.table td.num { text-align: right; }
+
+/* find us */
+.find { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: stretch; }
+.find__map { min-height: 420px; border-radius: var(--r); overflow: hidden; background: var(--surface-2); }
+.find__map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+.find__card { align-self: center; }
+.find__addr { font-style: normal; font-size: 19px; color: var(--ink-2); margin: 0 0 24px; line-height: 1.5; }
+.find__lines { list-style: none; padding: 0; margin: 0 0 28px; border-top: 1px solid var(--line); }
+.find__lines li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; overflow-wrap: anywhere; }
+.find__lines i { font-size: 24px; color: var(--brand); }
+.find__lines a { text-decoration: none; font-weight: 500; }
+.find__lines a:hover { color: var(--brand); }
+@media (max-width: 860px) { .find { grid-template-columns: 1fr; } .find__map, .find__map iframe { min-height: 320px; } }
+
+.ways { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); }
+.ways li { display: grid; grid-template-columns: 72px 1fr auto; gap: 20px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.ways > li > i { font-size: 44px; color: var(--brand); }
+.ways h3 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; margin: 0 0 6px; line-height: 1.1; }
+.ways p { margin: 0; color: var(--ink-2); max-width: 52ch; font-size: 17px; }
+.ways__go { font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; color: var(--brand); white-space: nowrap; }
+.ways__go i { color: var(--pink); transition: transform .25s var(--ease); }
+.ways__go:hover i { transform: translateX(4px); }
+@media (max-width: 760px) {
+  .ways li { grid-template-columns: 48px 1fr; gap: 14px; }
+  .ways > li > i { font-size: 34px; }
+  .ways__go { grid-column: 2; }
+}
+
+/* parking */
+.photo--map img { aspect-ratio: auto; height: auto; }
+.lot { min-width: 0; }
+
+/* car rental ledger */
+.fleet { list-style: none; padding: 0; margin: 0 0 20px; border-top: 2px solid var(--ink); }
+.fleet__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.fleet__name { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.025em; line-height: 1.1; margin: 0; font-weight: 600; }
+.fleet__how { display: grid; gap: 6px; }
+.fleet__how a { text-decoration: none; color: var(--brand); overflow-wrap: anywhere; display: flex; gap: 10px; align-items: baseline; }
+.fleet__how a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fleet__how i { color: var(--ink-2); flex: none; }
+.fleet__how .mono { font-size: 17px; }
+@media (max-width: 760px) { .fleet__row { grid-template-columns: 1fr; } }
+
+/* a plain section that follows a tinted one needs its top padding back */
+.section + .section.section--lead:not(.section--tint) { padding-top: clamp(56px, 8vw, 104px); }
