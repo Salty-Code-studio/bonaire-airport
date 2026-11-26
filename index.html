@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flamingo Airport Bonaire</title>
+<meta name="description" content="Every flight in and out of Bonaire, live. Check a flight, time your pickup, and know where to go when you land.">
+<meta name="theme-color" content="#084B95">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-flamingo-sign.webp">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top" aria-label="Bonaire International Airport home">
+    <img src="img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#board">Flights</a>
+    <a href="#pickup">Pick someone up</a>
+    <a href="#landed">Arriving</a>
+    <a href="#leaving">Departing</a>
+    <a href="#parking">Parking</a>
+  </nav>
+  <a class="nav__clock" href="#board" aria-label="Bonaire time">
+    <span class="mono" data-clock>--:--</span><span class="nav__clock-label">Bonaire</span>
+  </a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero__img" src="img/hero-flamingo-sign.webp" alt="A Divi Divi Air plane parked in front of the Flamingo Airport terminal sign" fetchpriority="high">
+  <div class="hero__shade"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <h1>Every flight in and out of Bonaire. Live.</h1>
+      <p class="hero__sub">Check your flight, time your pickup, and know exactly where to go when you land.</p>
+      <form class="lookup" role="search" autocomplete="off" onsubmit="return false">
+        <label for="q" class="lookup__label">Flight number or city</label>
+        <div class="lookup__field">
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <input id="q" type="search" placeholder="KL767, Miami, Curaçao" aria-describedby="lookup-hint">
+        </div>
+        <p id="lookup-hint" class="sr-only">Results update as you type.</p>
+        <div class="lookup__results" id="lookup-results" aria-live="polite"></div>
+      </form>
+    </div>
+    <aside class="next" aria-label="Next flights">
+      <div class="next__col">
+        <h2 class="next__h"><i class="ph ph-airplane-landing" aria-hidden="true"></i> Next in</h2>
+        <ol class="next__list" id="next-in"></ol>
+      </div>
+      <div class="next__col">
+        <h2 class="next__h"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i> Next out</h2>
+        <ol class="next__list" id="next-out"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="board-wrap" id="board">
+  <div class="container">
+    <div class="board-head">
+      <h2 class="h2">Today at Flamingo Airport</h2>
+      <div class="board-tools">
+        <div class="seg" role="tablist" aria-label="Arrivals or departures">
+          <button role="tab" aria-selected="true" data-dir="arrivals"><i class="ph ph-airplane-landing" aria-hidden="true"></i> Arrivals</button>
+          <button role="tab" aria-selected="false" data-dir="departures"><i class="ph ph-airplane-takeoff" aria-hidden="true"></i> Departures</button>
+        </div>
+        <label class="board-filter">
+          <span class="sr-only">Filter flights</span>
+          <i class="ph ph-funnel-simple" aria-hidden="true"></i>
+          <input type="search" id="board-filter" placeholder="Filter">
+        </label>
+      </div>
+    </div>
+
+    <div class="board" role="table" aria-label="Flights">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Time</span>
+        <span role="columnheader" data-colcity>From</span>
+        <span role="columnheader">Flight</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader">Status</span>
+      </div>
+      <details class="board__earlier" id="board-earlier">
+        <summary><span id="earlier-count">0</span> earlier today</summary>
+        <div id="board-past"></div>
+      </details>
+      <div id="board-rows"></div>
+      <p class="board__empty" id="board-empty" hidden>No flights match that. Try a city or a flight number.</p>
+    </div>
+    <p class="board-note">Demo board. Times are BIA's real board for 27 Nov 2026, statuses play out live on Bonaire time. The real build reads the airport's own flight system every minute.</p>
+  </div>
+</section>
+
+<!-- PICKUP -->
+<section class="pickup" id="pickup">
+  <figure class="pickup__photo">
+    <img src="img/welcome-music.webp" alt="Local musicians playing for passengers walking out of the arrivals hall" loading="lazy">
+  </figure>
+  <div class="pickup__panel">
+    <h2 class="h2">Picking someone up?</h2>
+    <p class="lede">Pick their flight. We tell you when to leave the house.</p>
+    <label class="field">
+      <span>Their flight</span>
+      <select id="pickup-flight"></select>
+    </label>
+    <div class="plan" id="plan" aria-live="polite">
+      <p class="plan__big"><span class="plan__label">Leave Kralendijk at</span><span class="mono" id="plan-leave">--:--</span></p>
+      <ol class="plan__steps">
+        <li><span class="mono" id="plan-land">--:--</span><span>Wheels down</span></li>
+        <li><span class="mono" id="plan-out">--:--</span><span id="plan-out-why">Through passport check and bags</span></li>
+        <li><span class="mono" id="plan-park">P1</span><span>Park right in front of arrivals, or wait free on the kiss &amp; ride strip</span></li>
+      </ol>
+      <p class="plan__note" id="plan-note">Estimates. Regional flights clear faster than Amsterdam or the US.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RADAR -->
+<section class="radar-wrap" id="radar">
+  <div class="container radar-grid">
+    <div class="radar-copy">
+      <h2 class="h2">Bonaire sits at the center.</h2>
+      <p class="lede">Every route out of BON, drawn by direction and flight time. Planes move when they're actually in the air.</p>
+      <ul class="radar-legend" id="radar-legend"></ul>
+    </div>
+    <div class="radar" aria-label="Map of routes from Bonaire by direction and flight time">
+      <svg id="radar-svg" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="radar-title">
+        <title id="radar-title">Routes from Bonaire. Rings mark 1, 3, 6 and 10 hours of flying.</title>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK -->
+<section class="week-wrap" id="week">
+  <div class="container">
+    <div class="week-head">
+      <h2 class="h2">Who flies here, which days.</h2>
+      <p class="lede">The full weekly schedule. Searchable, readable on a phone, no image to squint at.</p>
+    </div>
+    <div class="week" role="table" aria-label="Weekly schedule">
+      <div class="week__row week__row--head" role="row">
+        <span role="columnheader">Destination</span>
+        <span role="columnheader" class="hide-sm">Airline</span>
+        <span role="columnheader" class="week__days"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b></span>
+      </div>
+      <div id="week-rows"></div>
+    </div>
+    <p class="board-note">Summer 2026 schedule as published by BIA. Subject to change.</p>
+  </div>
+</section>
+
+<!-- LANDED -->
+<section class="landed" id="landed">
+  <img class="landed__img" src="img/terminal-panorama.webp" alt="The Flamingo Airport terminal seen across the runway" loading="lazy">
+  <div class="container">
+    <h2 class="h2">Landed. Here's the way out.</h2>
+    <ol class="path">
+      <li>
+        <i class="ph ph-identification-card" aria-hidden="true"></i>
+        <h3>Passport check</h3>
+        <p>The Royal Netherlands Marechaussee checks every passport. Children need their own.</p>
+      </li>
+      <li>
+        <i class="ph ph-suitcase-rolling" aria-hidden="true"></i>
+        <h3>Bags and customs</h3>
+        <p>Grab your bags, walk through customs, and you're out.</p>
+      </li>
+      <li>
+        <i class="ph ph-taxi" aria-hidden="true"></i>
+        <h3>Taxi</h3>
+        <p>The taxi stand is on your left as you exit the terminal.</p>
+      </li>
+      <li>
+        <i class="ph ph-car-simple" aria-hidden="true"></i>
+        <h3>Rental car</h3>
+        <p>Nine rental desks at the airport. Your car waits on P2.</p>
+      </li>
+    </ol>
+    <details class="rentals">
+      <summary>Car rental desks at the airport</summary>
+      <ul>
+        <li><b>Avis</b><a href="tel:+5997171111">+599 717 1111</a></li>
+        <li><b>Budget</b><a href="tel:+5997174700">+599 717 4700</a></li>
+        <li><b>Enterprise, National, Alamo</b><a href="tel:+5997171117">+599 717 1117</a></li>
+        <li><b>Everts</b><a href="tel:+5997178719">+599 717 8719</a></li>
+        <li><b>Green Motion</b><a href="tel:+5997900333">+599 790 0333</a></li>
+        <li><b>Hertz</b><a href="tel:+5997177221">+599 717 7221</a></li>
+        <li><b>PB Car Rental</b><a href="tel:+5997177424">+599 717 7424</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- LEAVING -->
+<section class="leaving" id="leaving">
+  <div class="container leaving-grid">
+    <div class="leaving-copy">
+      <h2 class="h2">Flying out? Here's your timing.</h2>
+      <dl class="times">
+        <div><dt>2h</dt><dd>Check-in opens for Curaçao, Aruba and other regional flights.</dd></div>
+        <div><dt>3h</dt><dd>Check-in opens for international flights. Closing time depends on your airline.</dd></div>
+      </dl>
+      <p class="small">Travelling with a child who isn't yours? Bring their passport, a signed consent letter with a copy of the parents' passports, and proof of who the parents are.</p>
+    </div>
+    <figure class="leaving-photo">
+      <img src="img/terrace-night.webp" alt="The covered departure terrace at night with blue seats and palm planters" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- PARKING -->
+<section class="parking" id="parking">
+  <div class="container">
+    <h2 class="h2">Parking, in one look.</h2>
+    <div class="lots">
+      <article class="lot lot--free">
+        <p class="lot__tag mono">Free</p>
+        <h3>Kiss &amp; ride</h3>
+        <p>Turn right as you enter. Drop off or pick up, then drive away without paying.</p>
+      </article>
+      <article class="lot">
+        <p class="lot__tag mono">P1</p>
+        <h3>Short term</h3>
+        <p>Right in front of arrivals and check-in. Best for pickups and goodbyes.</p>
+      </article>
+      <article class="lot">
+        <p class="lot__tag mono">P2</p>
+        <h3>Rental cars</h3>
+        <p>Where your rental waits.</p>
+      </article>
+      <article class="lot">
+        <p class="lot__tag mono">P3</p>
+        <h3>Long term</h3>
+        <p>Behind P2. For anything longer than 8 hours.</p>
+      </article>
+    </div>
+    <p class="small">Pay with cash at the two machines in the arrivals hall.</p>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history">
+  <div class="container history-grid">
+    <figure><img src="img/ninety-years.webp" alt="Airport and KLM staff cutting a cake for 90 years of the Bonaire to Amsterdam route" loading="lazy"></figure>
+    <div>
+      <h2 class="h2">Flying since 1936.</h2>
+      <p class="lede">It started as a runway and a shed at Tra'i Montaña, near Subi Blanku. Ninety years later, Amsterdam is one flight away.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <div>
+      <img src="img/bia-logo.png" alt="Bonaire International Airport" width="150" height="48" class="foot__logo">
+      <p>Plasa Medardo SV Thielman 1<br>Kralendijk, Bonaire</p>
+    </div>
+    <div>
+      <h3>Airport</h3>
+      <a href="tel:+5997175600">+599 717 5600</a>
+      <a href="mailto:info@bonaire-airport.com">info@bonaire-airport.com</a>
+    </div>
+    <div>
+      <h3>Lost something?</h3>
+      <a href="mailto:lostandfound@bonaire-airport.com">lostandfound@bonaire-airport.com</a>
+    </div>
+    <div>
+      <h3>Border police</h3>
+      <a href="tel:+5997178858">Marechaussee +599 717 8858</a>
+    </div>
+  </div>
+  <p class="foot__mock container">Concept by Salty Code Studio for Bonaire International Airport N.V. Not the official site.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
