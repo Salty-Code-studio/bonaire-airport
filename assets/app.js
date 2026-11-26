@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nowMins = window.bonMins, fmt = window.bonFmt;
-  const ROOT = document.body.dataset.root || (document.querySelector(".nav__brand")?.getAttribute("href") ?? "./");
+  const ROOT = ((document.querySelector(".nav__brand")?.getAttribute("href") ?? "./").split("?")[0]) || "./";
   const todayIdx = () => { const d = new Date(Date.now() - 4 * 3600e3); return (d.getUTCDay() + 6) % 7; };
 
   /* ---------- Flights ---------- */
@@ -88,7 +88,7 @@
     }
     const empty = $("#board-empty"); if (empty) empty.hidden = list.length > 0;
     const col = $("[data-colcity]"); if (col) col.textContent = dir === "arrivals" ? "From" : "To";
-    const more = $("#board-more"); if (more) { more.href = ROOT + "flight-information/" + dir + "/"; more.textContent = "All " + dir + " today"; }
+    const more = $("#board-more"); if (more) { const tp = new URLSearchParams(location.search).get("t"); more.href = ROOT + "flight-information/" + dir + "/" + (tp ? "?t=" + tp : ""); more.textContent = "All " + dir + " today"; }
   }
   document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-selected", x === b));
@@ -99,11 +99,12 @@
   /* ---------- Lookup (home) ---------- */
   const q = $("#q");
   function renderLookup() {
-    const v = q.value.trim().toLowerCase();
+    const fold = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const v = fold(q.value.trim());
     const out = $("#lookup-results");
     if (v.length < 2) { out.innerHTML = ""; return; }
     const n = nowMins(); const seen = new Set();
-    const hits = ALL.filter((f) => [f.no, f.city, f.code, f.al.name].some((x) => x.toLowerCase().includes(v)))
+    const hits = ALL.filter((f) => [f.no, f.city, f.code, f.al.name].some((x) => fold(x).includes(v)))
       .filter((f) => status(f, n).k !== "done" || f.sched < 1440)
       .sort((a, b) => (status(a, n).k === "done") - (status(b, n).k === "done") || a.sched - b.sched)
       .filter((f) => !seen.has(f.dir + f.no) && seen.add(f.dir + f.no)).slice(0, 3);
@@ -128,7 +129,7 @@
     const keep = sel.value || preset;
     const list = mode === "pickup"
       ? ALL.filter((f) => f.dir === "arrivals" && n < f.sched + f.off + (f.regional ? 20 : 40))
-      : ALL.filter((f) => f.dir === "departures" && n < f.sched - 30);
+      : ALL.filter((f) => f.dir === "departures" && n < f.sched + f.off);
     const opts = list.sort((a, b) => a.sched - b.sched).slice(0, 12);
     sel.innerHTML = opts.map((f) => `<option value="${f.id}">${tom(f)}${fmt(f.sched)}  ${f.no} ${mode === "pickup" ? "from" : "to"} ${f.city}</option>`).join("");
     if (keep && opts.some((f) => f.id === keep)) sel.value = keep;
@@ -149,7 +150,7 @@
       $("#plan-a").textContent = fmt(land);
       $("#plan-b").textContent = fmt(land + exit);
       $("#plan-b-why").textContent = f.regional ? "Out the doors. Regional flights clear fast." : "Out the doors, after passport check and bags.";
-      $("#plan-note").textContent = `${f.no} is ${s.txt.toLowerCase()}. Times are estimates; the drive from Kralendijk is about 10 minutes.`;
+      $("#plan-note").textContent = `${f.no}: ${s.txt}. Times are estimates; the drive from Kralendijk is about 10 minutes.`;
     } else {
       const open = f.sched - (f.regional ? 120 : 180), be = f.sched - (f.regional ? 75 : 120);
       setText("#plan-big", n >= be ? "Now" : fmt(be));
@@ -157,7 +158,7 @@
       $("#plan-a").textContent = fmt(open);
       $("#plan-b").textContent = fmt(f.sched);
       $("#plan-b-why").textContent = `${f.no} to ${f.city} leaves. Check with ${f.al.name} for when the desk closes.`;
-      $("#plan-note").textContent = `${f.no} is ${s.txt.toLowerCase()}. Our advice, not airline policy: regional flights 75 minutes before, international 2 hours.`;
+      $("#plan-note").textContent = `${f.no}: ${s.txt}. Our advice, not airline policy: regional flights 75 minutes before, international 2 hours.`;
     }
   }
   sel?.addEventListener("change", renderPlan);
