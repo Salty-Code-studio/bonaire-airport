@@ -169,7 +169,7 @@
   const rad = (d) => (d * Math.PI) / 180;
   const bearing = (lat1, lon1, lat2, lon2) => { const p1 = rad(lat1), p2 = rad(lat2), dl = rad(lon2 - lon1); return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)); };
   const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-  const labelTweak = { CUR: { dy: 28 }, AUA: { dy: -14 }, SDQ: { dy: 2, side: 1 }, MIA: { dy: 8 }, BAQ: { dy: 18 }, YYZ: { dy: -8, side: 1 } };
+  const labelTweak = { CUR: { dy: 24, side: 1 }, AUA: { dy: -14 }, SDQ: { dy: 2, side: 1 }, MIA: { dy: 4, side: 1 }, BAQ: { dy: 18 }, YYZ: { dy: -10, side: -1 }, EWR: { dy: 6, side: 1 } };
   const pos = {};
   function drawRadar() {
     if (!svg) return;
