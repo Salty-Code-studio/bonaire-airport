@@ -20,7 +20,7 @@ under any sub-path (GitHub Pages project URL included).
 
 Run:  python3 _build.py      (writes index.html files next to _src, i.e. into this folder)
 """
-import pathlib, re, sys, html
+import pathlib, re, sys, html, hashlib
 
 CUR = ' aria-current="page"'
 
@@ -197,6 +197,9 @@ LAYOUT = """<!doctype html>
 """
 
 
+VER = hashlib.md5(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").glob("*.[cj]s*")))).hexdigest()[:8]
+
+
 def build():
     pages = sorted(SRC.rglob("*.html"))
     seen = []
@@ -216,6 +219,7 @@ def build():
             nav=nav(root, url), mnav=mobile_menu(root), hero=hero(root, meta), tabs=tabs(root, meta.get("group"), url),
             body=body.strip(), footer=footer(root), scripts=scripts,
         ).replace("{{root}}", root)
+        out = re.sub(r'(assets/[\w.-]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={VER}"', out)
         dest = ROOT / url / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out)
