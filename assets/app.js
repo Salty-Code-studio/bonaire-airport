@@ -8,13 +8,16 @@
   const todayIdx = () => { const d = new Date(Date.now() - 4 * 3600e3); return (d.getUTCDay() + 6) % 7; };
 
   /* ---------- Flights ---------- */
-  const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   function build(dir, list, day) {
-    return list.map(([t, no, code]) => {
+    return list.map(([t, no, code, st = ""]) => {
       const [h, m] = t.split(":").map(Number);
       const p = D.places[code];
       const al = D.airlines[no.slice(0, 2)] || { name: no.slice(0, 2), short: no.slice(0, 2) };
-      return { dir, no, code, al, city: p[0], regional: p[4], dur: p[3], sched: h * 60 + m + day * 1440, off: (hash(no + dir + day) % 13) - 6, id: dir + no + t + day };
+      /* real status from BIA's board: "Arrived at 10:57", "Departed at 09:49", "Expected 14:20", "Cancelled" */
+      let off = 0;
+      const at = st.match(/(\d{1,2}):(\d{2})/);
+      if (at) { off = (+at[1] * 60 + +at[2]) - (h * 60 + m); if (off < -720) off += 1440; if (off > 720) off -= 1440; }
+      return { dir, no, code, al, city: p[0], regional: p[4], dur: p[3], sched: h * 60 + m + day * 1440, off, cancelled: /cancel/i.test(st), id: dir + no + t + day };
     });
   }
   /* board.js holds BIA's own board per date (refreshed by a GitHub Action); data.js is the fallback */
@@ -25,6 +28,7 @@
   const ALL = [0, 1].flatMap((day) => [...build("arrivals", pick("arrivals", day), day), ...build("departures", pick("departures", day), day)]);
 
   function status(f, n) {
+    if (f.cancelled) return { k: "done", txt: "Cancelled", at: f.sched };
     const actual = f.sched + f.off;
     if (f.dir === "arrivals") {
       if (n >= actual) return { k: "done", txt: "Landed " + fmt(actual), at: actual };

@@ -17,7 +17,7 @@ def fold(s):
 # city name on their board -> our place code (from assets/data.js)
 data = (ROOT / "assets" / "data.js").read_text()
 CODES = {fold(m.group(2)): m.group(1) for m in re.finditer(r'(\w{3}): \["([^"]+)"', data)}
-CODES.update({"newark": "EWR", "new york": "EWR", "curacao": "CUR", "st. maarten": "SXM", "st maarten": "SXM", "sint maarten": "SXM"})
+CODES.update({"newark": "EWR", "new york": "EWR", "curacao": "CUR", "st. maarten": "SXM", "st maarten": "SXM", "sint maarten": "SXM", "rionegro": "MDE", "medellin": "MDE"})
 
 def scrape(kind):
     raw = urllib.request.urlopen(urllib.request.Request(BASE + kind + "/", headers=UA), timeout=30).read().decode("utf-8", "replace")
@@ -42,7 +42,8 @@ def scrape(kind):
         if not code:
             unknown.add(city)
             continue
-        days[cur].append([t, no, code])
+        st = cells[3] if len(cells) > 3 else ""
+        days[cur].append([t, no, code] + ([st] if st and st.lower() != "on time" else []))
     if unknown:
         print(f"{kind}: skipped unknown cities {sorted(unknown)}", file=sys.stderr)
     return days
