@@ -60,6 +60,51 @@
       <span class="al hide-sm" role="cell">${f.al.name}</span>
       <span class="st st--${s.k || "plain"}" role="cell">${s.txt}</span>
     </div>`;
+  /* Split-flap board (home): persistent tiles, only changed letters roll */
+  const flap = board && board.hasAttribute("data-flap");
+  const FL_SET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-";
+  const FL_COLS = [["t", 5], ["city", 13], ["fl", 6], ["al hide-sm", 9], ["st", 14]];
+  let flapRows = [], flapLive = false;
+  function flapInit() {
+    const wrap = $("#board-rows");
+    wrap.innerHTML = Array.from({ length: limit || 6 }, () =>
+      `<div class="board__row fl-row" role="row">${FL_COLS.map(([c, len]) =>
+        `<span class="fl-cell ${c}" role="cell"><span class="fl-tiles" aria-hidden="true">${'<i class="fl-c"> </i>'.repeat(len)}</span><span class="sr"></span></span>`).join("")}</div>`).join("");
+    flapRows = [...wrap.children].map((r) => [...r.children]);
+    const go = () => { flapLive = true; renderBoard(nowMins()); };
+    if (reduce || !("IntersectionObserver" in window)) return go();
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.35 });
+    io.observe(board);
+  }
+  function flapSet(cell, text, len, row, col) {
+    text = text.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").slice(0, len).padEnd(len, " ");
+    cell.querySelector(".sr").textContent = text.trim();
+    [...cell.querySelectorAll(".fl-c")].forEach((tile, i) => {
+      const want = text[i];
+      if (tile.dataset.want === want) return;
+      tile.dataset.want = want;
+      clearTimeout(tile._t);
+      if (reduce) { tile.textContent = want; return; }
+      let steps = 3 + ((i * 7 + row * 3 + col) % 6);
+      const spin = () => {
+        tile.textContent = steps > 0 ? FL_SET[(Math.random() * FL_SET.length) | 0] : tile.dataset.want;
+        tile.classList.toggle("a"); tile.classList.toggle("b", !tile.classList.contains("a"));
+        if (steps-- > 0) tile._t = setTimeout(spin, 55);
+      };
+      tile._t = setTimeout(spin, row * 90 + col * 40 + i * 22);
+    });
+  }
+  function renderFlap(fs, n) {
+    if (!flapRows.length) flapInit();
+    if (!flapLive) return;
+    flapRows.forEach((cells, r) => {
+      const f = fs[r], s = f ? status(f, n) : null;
+      const vals = f ? [fmt(f.sched), f.city, f.no, f.al.short, s.txt] : ["", "", "", "", ""];
+      cells[0].parentElement.className = "board__row fl-row" + (s && s.k === "done" ? " is-past" : "");
+      cells[4].className = "fl-cell st st--" + ((s && s.k) || "plain");
+      cells.forEach((c, i) => flapSet(c, vals[i], FL_COLS[i][1], r, i));
+    });
+  }
   function renderBoard(n) {
     if (!board) return;
     const filterEl = $("#board-filter");
@@ -74,7 +119,7 @@
     }).join("");
     if (limit) {
       const next = list.filter((f) => status(f, n).k !== "done" || n - status(f, n).at <= 20).slice(0, limit);
-      $("#board-rows").innerHTML = html(next);
+      if (flap) renderFlap(next, n); else $("#board-rows").innerHTML = html(next);
     } else {
       const today = list.filter((f) => f.sched < 1440);
       const past = today.filter((f) => status(f, n).k === "done" && n - status(f, n).at > 20);
