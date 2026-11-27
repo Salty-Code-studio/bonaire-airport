@@ -211,7 +211,10 @@ def build():
         depth = url.count("/")
         root = "../" * depth or "./"
         custom = meta.get("hero") == "custom"
-        scripts = "".join(f'<script src="{root}assets/{s.strip()}.js"></script>' for s in meta.get("scripts", "").split(",") if s.strip())
+        names = [x.strip() for x in meta.get("scripts", "").split(",") if x.strip()]
+        if "data" in names and "board" not in names:
+            names.insert(names.index("data") + 1, "board")
+        scripts = "".join(f'<script src="{root}assets/{n}.js"></script>' for n in names)
         out = LAYOUT.format(
             title=html.escape(meta["title"]), desc=html.escape(meta.get("desc", "")), root=root,
             bodycls=meta.get("body", "") + (" has-photo-hero" if custom else ""),

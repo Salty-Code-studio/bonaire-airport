@@ -17,7 +17,12 @@
       return { dir, no, code, al, city: p[0], regional: p[4], dur: p[3], sched: h * 60 + m + day * 1440, off: (hash(no + dir + day) % 13) - 6, id: dir + no + t + day };
     });
   }
-  const ALL = [0, 1].flatMap((day) => [...build("arrivals", D.arrivals, day), ...build("departures", D.departures, day)]);
+  /* board.js holds BIA's own board per date (refreshed by a GitHub Action); data.js is the fallback */
+  const BOARD = (window.BIA_BOARD && window.BIA_BOARD.days) || {};
+  const dayKey = (off) => new Date(Date.now() - 4 * 3600e3 + off * 864e5).toISOString().slice(0, 10);
+  const dates = Object.keys(BOARD).sort();
+  const pick = (dir, off) => (BOARD[dayKey(off)] || BOARD[dates[dates.length - 1]] || D)[dir] || D[dir];
+  const ALL = [0, 1].flatMap((day) => [...build("arrivals", pick("arrivals", day), day), ...build("departures", pick("departures", day), day)]);
 
   function status(f, n) {
     const actual = f.sched + f.off;
@@ -224,12 +229,13 @@
       el("circle", { cx: 0, cy: 0, r, class: "ring" });
       el("text", { x: r * Math.sin(rad(140)) + 6, y: -r * Math.cos(rad(140)) + 4, class: "ring-label" }).textContent = m / 60 + " h";
     });
-    for (const [code, p] of Object.entries(D.places)) {
+    const mapped = Object.entries(D.places).filter(([, p]) => p[5]);
+    for (const [code, p] of mapped) {
       const b = bearing(D.home.lat, D.home.lon, p[1], p[2]), r = rOf(p[3]);
       pos[code] = { x: r * Math.sin(b), y: -r * Math.cos(b) };
       el("line", { x1: 0, y1: 0, x2: pos[code].x, y2: pos[code].y, class: "route" + (p[6] ? " route--off" : ""), "data-route": code });
     }
-    for (const [code, p] of Object.entries(D.places)) {
+    for (const [code, p] of mapped) {
       const { x, y } = pos[code], tw = labelTweak[code] || {};
       const left = tw.side ? tw.side < 0 : x < 0;
       const a = el("a", { href: ROOT + "destinations/" + p[5] + "/" });
@@ -243,7 +249,7 @@
   function renderRadar(n) {
     if (!svg) return;
     const g = $("#planes") || el("g", { id: "planes" });
-    const up = ALL.filter((f) => airborne(f, n));
+    const up = ALL.filter((f) => pos[f.code] && airborne(f, n));
     svg.querySelectorAll(".route").forEach((r) => r.classList.toggle("on", up.some((f) => f.code === r.dataset.route)));
     const keep = new Set();
     for (const f of up) {

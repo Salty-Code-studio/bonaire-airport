@@ -25,7 +25,8 @@ window.BIA = {
     EWR: ["New York Newark", 40.690, -74.174, 290, false, "newark"],
     IAH: ["Houston", 29.990, -95.337, 300, false, "houston"],
     YYZ: ["Toronto", 43.677, -79.630, 315, false, "toronto", true],
-    AMS: ["Amsterdam", 52.310, 4.768, 570, false, "amsterdam"]
+    AMS: ["Amsterdam", 52.310, 4.768, 570, false, "amsterdam"],
+    MDE: ["Medellín", 6.164, -75.423, 100, true, null]
   },
   home: { code: "BON", lat: 12.131, lon: -68.268 },
   arrivals: [
